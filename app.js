@@ -69,12 +69,12 @@ const SAMPLES = {
   baccarat: {
     round: '202612211200',
     drand: '35017010',
-    randomness: '4f3c2b1a0987654321fedcba9876543210abcdef0123456789abcdef01234567',
+    randomness: '077d6bca9f5fa234f194e533fdb20ac55af4b6d351fec552be17b397664eb5c8',
   },
   ladder: {
     round: '29964000',
     drand: '35012230',
-    randomness: '9a8b7c6d5e4f30211203f4e5d6c7b8a90123456789abcdef0123456789abcdef',
+    randomness: '4010b80e53c8a73b68594ec0a913b146efa12053bb77a02128dfb21e4ae74824',
   },
   seotda: {
     seed: '1111111111111111111111111111111111111111111111111111111111111111',
