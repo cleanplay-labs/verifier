@@ -64,7 +64,7 @@
 ### 计算公式
 
 - **区块随机流与拒绝采样（偏差为 0；德州扑克、密西西比梭哈、Powerball、扫雷）**: 将区块 `b = 0, 1, 2, …` 的 32 字节按每 4 字节一个大端序 `uint32` 依次读取。`uniform(n)` 在 `x ≥ floor(2^32 / n) × n` 时舍弃该值并取下一个值，然后返回 `x % n`。
-- **Jackpot (5×3)**: 基本旋转 `mac = HMAC_SHA256(seed, "client:nonce:base")`，第 f 次（从 1 开始）免费旋转为 `"client:nonce:fs:f"`。转轴 `i = 0..4` 的中间停止格为 `stop[i] = uint32BE(mac, 4i) % 32`（上方 `stop-1`，下方 `stop+1`，32 格循环）。20 条线 · WILD（可替代除皇冠外的所有符号）· SCATTER 3/4/5 个 = 总下注 ×2/×10/×50 + 免费旋转 8/10/12 次（派彩 ×2，最多 30 次），单次旋转上限 ×33,000。`nonce` 从 0 开始。
+- **Jackpot (5×3)**: 基本旋转 `mac = HMAC_SHA256(seed, "client:nonce:base")`，第 f 次（从 1 开始）免费旋转为 `"client:nonce:fs:f"`。转轴 `i = 0..4` 的中间停止格为 `stop[i] = uint32BE(mac, 4i) % 32`（上方 `stop-1`，下方 `stop+1`，32 格循环）。20 条线 · WILD（可替代除皇冠外的所有符号）· SCATTER 3/4/5 个 = 总下注 ×2/×10/×50 + 免费旋转 8/10/12 次（派彩 ×2，最多 30 次），每局最高 ×1,000（基本旋转与免费旋转合计）。`nonce` 从 0 开始。
 - **Dorijitgo-ttaeng**: 10 张牌 `P1, D1, P2, D2, … P5, D5` 由 `block = floor(i/8)`、`mac = HMAC_SHA256(seed, "client:nonce:block")`、`pick = uint32(mac[8(i%8)..]) % (40 - i)` 确定。5 张牌中若有 3 张的月份之和为 10 或 20，则成牌，再用剩下的 2 张比较牌型（38 光对 > 18·13 光对 > 十对 > 9~1 对 > 9 点 (Gabo) ~ 0 点 (Mangtong)）。`nonce` 从 0 开始。
 - **Crash**: ① 封存 `SHA256(H[k]) === H[k-1]`；② `mac = HMAC_SHA256(H[k], salt)`，`h = mac` 的前 13 个字符（52 位），`rawCents = floor(rtp × 2^52 / (2^52 − h))`；若 `rawCents < 101`，则在 1.00× 立即崩盘，否则为 `min(max×, rawCents / 100)`。盐值 `CLEANPLAY-CRASH-V1:drand-quicknet:<期号>:<随机数>` 每条链重新确定一个，同一条链的所有期都使用相同的盐值。盐值中的 drand 随机数也可以用 **`솔트를 공개 난수와 비교`**（将盐值与公共随机数比对）按钮与官方信标比对。
 - **52 张牌的游戏（德州扑克、密西西比梭哈）**: 牌的编号 = 花色 `S, H, D, C` × 点数 `2..A` → 0..51（0 = ♠2，12 = ♠A，13 = ♥2）。区块 `HMAC_SHA256(seed, "client:nonce:b")`，`deck = [0..51]`，从 `i = 51` 到 1，`j = uniform(i + 1)`，`deck[i] ↔ deck[j]`。

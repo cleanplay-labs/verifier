@@ -34,6 +34,7 @@ import {
   SEOTDA3_SLOTS,
   JACKPOT_SYMBOL_NAME,
   JACKPOT5_SYMBOL_NAME,
+  JACKPOT5_SPIN_CAP_CENTS,
 } from './engines.js';
 import { sha256Hex, hasWebCrypto } from './crypto.js';
 
@@ -957,9 +958,12 @@ function renderResultVisual() {
       el('div', {
         class: 'outcome-bar',
         text: res.totalCents > 0
-          ? `공식 결과: 총 베팅의 ${xs(res.totalCents)} 지급 (기본 ${xs(res.baseCents)}${res.freeSpins.length ? ` + 프리스핀 ${xs(res.freeCents)}` : ''})${res.tier ? ` · ${res.tier} 잭팟` : ''}${res.capped ? ' (한 스핀 상한 ×33,000 적용)' : ''} · 배당표 ${res.preset}(이론 RTP ${res.presetRtp}%)`
+          ? `공식 결과: 총 베팅의 ${xs(res.totalCents)} 지급 (기본 ${xs(res.baseCents)}${res.freeSpins.length ? ` + 프리스핀 ${xs(res.freeCents)}` : ''})${res.tier ? ` · ${res.tier} 잭팟` : ''}${res.capped ? ` (한 판 최대 ${xs(JACKPOT5_SPIN_CAP_CENTS)} 적용)` : ''} · 배당표 ${res.preset}(이론 RTP ${res.presetRtp}%)`
           : `공식 결과: 적중 없음 (지급 ×0) · 배당표 ${res.preset}(이론 RTP ${res.presetRtp}%)`,
       }),
+      ...(res.capped
+        ? [el('p', { class: 'panel-note', style: 'margin:10px 0 0', text: `맞은 줄과 프리스핀을 모두 더하면 ${xs(res.baseCents + res.freeCents)}이지만, 한 판 최대인 ${xs(JACKPOT5_SPIN_CAP_CENTS)}까지만 드립니다.` })]
+        : []),
       el('p', { class: 'panel-note', style: 'margin:10px 0 0', text: '지급 칩 = ⌊베팅 칩 × 배수⌋(소수점 아래 버림). WILD는 왕관을 뺀 모든 심볼을 대신하고, 한 줄에서는 가장 큰 배당 1개만 줍니다.' }),
     );
     body.replaceChildren(...children);

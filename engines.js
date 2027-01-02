@@ -1117,19 +1117,19 @@ const JACKPOT5_COMMON_PAYS = Object.freeze({
   K: Object.freeze([40, 125, 500]),
   Q: Object.freeze([25, 100, 400]),
 });
-/** 세 프리셋은 J 줄 배당만 다르다. 이론 RTP(프리스핀 포함 전수): low 94.0406% · std 96.6666% · high 98.1044% */
+/** 세 프리셋은 J 줄 배당만 다르다. 이론 RTP(프리스핀과 한 판 최대 ×1,000 포함): low 94.0392% · std 96.6652% · high 98.1030% */
 export const JACKPOT5_PAYTABLES = Object.freeze({
   low: Object.freeze({ ...JACKPOT5_COMMON_PAYS, J: Object.freeze([10, 50, 300]) }),
   std: Object.freeze({ ...JACKPOT5_COMMON_PAYS, J: Object.freeze([15, 75, 300]) }),
   high: Object.freeze({ ...JACKPOT5_COMMON_PAYS, J: Object.freeze([20, 80, 300]) }),
 });
-export const JACKPOT5_PRESET_RTP = Object.freeze({ low: '94.0406', std: '96.6666', high: '98.1044' });
+export const JACKPOT5_PRESET_RTP = Object.freeze({ low: '94.0392', std: '96.6652', high: '98.1030' });
 export const JACKPOT5_DEFAULT_PRESET = 'std';
 export const JACKPOT5_SCATTER_PAYS = Object.freeze({ 3: 200, 4: 1000, 5: 5000 });
 export const JACKPOT5_FREE_SPIN_AWARDS = Object.freeze({ 3: 8, 4: 10, 5: 12 });
 export const JACKPOT5_FREE_SPIN_MULT = 2;
 export const JACKPOT5_FREE_SPIN_CAP = 30;
-export const JACKPOT5_SPIN_CAP_CENTS = 3300000; // ×33,000
+export const JACKPOT5_SPIN_CAP_CENTS = 100000; // ×1,000 (기본 + 프리스핀 합계)
 const JACKPOT5_TIERS = Object.freeze({ 3: 'MINOR', 4: 'MAJOR', 5: 'GRAND' });
 const JACKPOT5_TIER_RANK = Object.freeze({ MINOR: 1, MAJOR: 2, GRAND: 3 });
 export const JACKPOT5_SYMBOL_NAME = Object.freeze({
